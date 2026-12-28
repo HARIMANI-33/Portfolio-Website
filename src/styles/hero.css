@@ -1,0 +1,254 @@
+/*
+ * Cinematic Hero & Atmospheric Styles
+ * Uses Phase 02 brand tokens and modern progressive CSS enhancements.
+ */
+
+@property --spotlight-inner {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --spotlight-outer {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@layer components {
+  /* Full-viewport cinematic hero backdrop */
+  .hero-stage {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    background-color: var(--color-deep-black);
+    background-image:
+      radial-gradient(
+        ellipse 58% 54% at 72% 44% var(--in-oklab),
+        color-mix(in oklab, var(--color-crimson-red) 24%, transparent) 0%,
+        color-mix(in oklab, var(--color-crimson-red) 7%, transparent) 44%,
+        transparent 74%
+      ),
+      radial-gradient(
+        ellipse 48% 42% at 14% 88% var(--in-oklab),
+        color-mix(in oklab, var(--color-crimson-red) 14%, transparent) 0%,
+        transparent 68%
+      ),
+      radial-gradient(
+        ellipse 70% 50% at 50% -10% var(--in-oklab),
+        color-mix(in oklab, var(--color-charcoal) 46%, transparent) 0%,
+        transparent 70%
+      );
+  }
+
+  /* Subtle dark tactile film grain overlay (non-interactive) */
+  .hero-grain {
+    background-image: radial-gradient(
+      color-mix(in oklab, var(--color-off-white) 8%, transparent) 0.5px,
+      transparent 0.5px
+    );
+    background-size: 3px 3px;
+    opacity: 0.16;
+    mix-blend-mode: soft-light;
+  }
+
+  /* Interactive pointer-driven architectural grid spotlight */
+  .hero-spotlight-grid {
+    --mouse-x: 68%;
+    --mouse-y: 42%;
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in oklab, var(--color-electric-red) 16%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--color-electric-red) 16%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 4.5rem 4.5rem;
+    opacity: 0.52;
+    transition:
+      --spotlight-inner 0.25s ease-out,
+      --spotlight-outer 0.25s ease-out;
+    -webkit-mask-image: radial-gradient(
+      circle at var(--mouse-x) var(--mouse-y),
+      #000 var(--spotlight-inner, 0px),
+      transparent var(--spotlight-outer, 0px)
+    );
+    mask-image: radial-gradient(
+      circle at var(--mouse-x) var(--mouse-y),
+      #000 var(--spotlight-inner, 0px),
+      transparent var(--spotlight-outer, 0px)
+    );
+    mask-repeat: no-repeat;
+  }
+
+  .hero-stage:hover .hero-spotlight-grid {
+    --spotlight-inner: 90px;
+    --spotlight-outer: 320px;
+  }
+
+  /* Oversized ghosted editorial backdrop wordmark */
+  .hero-backdrop-word {
+    font-family: var(--font-display);
+    font-size: clamp(4.25rem, 1.5rem + 13vw, 14.5rem);
+    font-weight: 700;
+    line-height: 0.85;
+    letter-spacing: -0.045em;
+    color: transparent;
+    -webkit-text-stroke: 1px color-mix(in oklab, var(--color-off-white) 7%, transparent);
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  /* Hero main display title (oversized cinematic scale, zoom-safe clamp <= 2.5x) */
+  .hero-display-name {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 1.5rem + 5.8vw, 6.75rem);
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  /* Dramatic crimson halo behind portrait monolith */
+  .portrait-halo {
+    background:
+      radial-gradient(
+        ellipse 62% 56% at 50% 42% var(--in-oklab),
+        color-mix(in oklab, var(--color-electric-red) 42%, transparent) 0%,
+        color-mix(in oklab, var(--color-crimson-red) 28%, transparent) 38%,
+        transparent 74%
+      );
+    filter: blur(42px);
+  }
+
+  /* Sculpted portrait frame preserving authentic photo identity */
+  .portrait-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    border: 1px solid color-mix(in oklab, var(--color-off-white) 14%, transparent);
+    background-color: var(--color-charcoal);
+    box-shadow:
+      0 1px 0 0 color-mix(in oklab, var(--color-off-white) 12%, transparent) inset,
+      0 34px 80px -24px rgba(0, 0, 0, 0.92),
+      0 0 0 1px color-mix(in oklab, var(--color-crimson-red) 14%, transparent);
+    transition:
+      transform var(--duration-base) var(--ease-cinematic),
+      border-color var(--duration-base) var(--ease-cinematic),
+      box-shadow var(--duration-base) var(--ease-cinematic);
+  }
+
+  .portrait-frame:hover {
+    border-color: color-mix(in oklab, var(--color-electric-red) 55%, transparent);
+    box-shadow:
+      0 1px 0 0 color-mix(in oklab, var(--color-electric-red) 30%, transparent) inset,
+      0 38px 92px -22px color-mix(in oklab, var(--color-crimson-red) 38%, rgba(0, 0, 0, 0.95));
+  }
+
+  /* Subtle studio lighting grade — never distorts facial features or skin tone */
+  .portrait-photo {
+    filter: contrast(1.05) brightness(0.95) saturate(1.04);
+    transition: transform 0.65s var(--ease-cinematic);
+  }
+
+  .portrait-frame:hover .portrait-photo {
+    transform: scale(1.025);
+  }
+
+  /* Seamless dark bottom dissolve + restrained crimson side rim accents */
+  .portrait-scrim {
+    background:
+      linear-gradient(
+        to top var(--in-oklab),
+        color-mix(in oklab, var(--color-deep-black) 95%, transparent) 0%,
+        color-mix(in oklab, var(--color-deep-black) 62%, transparent) 22%,
+        transparent 52%
+      ),
+      linear-gradient(
+        to right var(--in-oklab),
+        color-mix(in oklab, var(--color-crimson-red) 16%, transparent) 0%,
+        transparent 22%,
+        transparent 80%,
+        color-mix(in oklab, var(--color-deep-black) 42%, transparent) 100%
+      );
+  }
+
+  /* Scroll cue subtle vertical glide */
+  .scroll-cue-line {
+    background: linear-gradient(
+      to bottom var(--in-oklab),
+      var(--color-electric-red),
+      color-mix(in oklab, var(--color-off-white) 10%, transparent)
+    );
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-cue-dot {
+      animation: scroll-cue-drop 2s var(--ease-cinematic) infinite;
+    }
+  }
+
+  @keyframes scroll-cue-drop {
+    0% {
+      transform: translateY(-4px);
+      opacity: 0;
+    }
+    25% {
+      opacity: 1;
+    }
+    75% {
+      transform: translateY(20px);
+      opacity: 0.9;
+    }
+    100% {
+      transform: translateY(24px);
+      opacity: 0;
+    }
+  }
+
+  /* Scroll-driven parallax on backdrop wordmark (progressive enhancement) */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-parallax-layer {
+        animation: hero-word-drift linear both;
+        animation-timeline: view();
+        animation-range: entry 0% exit 100%;
+      }
+    }
+  }
+
+  @keyframes hero-word-drift {
+    from {
+      transform: translateX(-3%) translateY(-18px);
+    }
+    to {
+      transform: translateX(3%) translateY(38px);
+    }
+  }
+
+  /* Cinematic pillar row divider */
+  .pillar-item {
+    border-top: 1px solid var(--border-subtle);
+    transition: border-color var(--duration-base) var(--ease-cinematic);
+  }
+
+  .pillar-item:hover {
+    border-top-color: var(--color-electric-red);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-spotlight-grid,
+    .portrait-frame,
+    .portrait-photo {
+      transition: none !important;
+    }
+
+    .portrait-frame:hover .portrait-photo {
+      transform: none;
+    }
+  }
+}

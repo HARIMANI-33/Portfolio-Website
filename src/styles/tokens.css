@@ -1,0 +1,139 @@
+/*
+ * Design System Tokens — Hari Prasad Portfolio
+ * Permanent palette:
+ *   Deep Black:   #090909
+ *   Crimson Red:  #B5121B
+ *   Electric Red: #E32636
+ *   Off White:    #F5F5F5
+ *   Charcoal:     #242424
+ */
+
+@theme {
+  /* Brand colors */
+  --color-deep-black: #090909;
+  --color-crimson-red: #B5121B;
+  --color-electric-red: #E32636;
+  --color-off-white: #F5F5F5;
+  --color-charcoal: #242424;
+
+  /* Derived surface & text utility colors */
+  --color-obsidian: #111111;
+  --color-graphite: #181818;
+  --color-ink-muted: #B8B8B8;
+  --color-ink-subtle: #8C8C8C;
+
+  /* Typography families */
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-poster: "Unbounded", "Space Grotesk", system-ui, sans-serif;
+  --font-serif: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing & container */
+  --container-editorial: 80rem;
+
+  /* Motion easing */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-sharp: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@layer base {
+  :root {
+    /* Tier 1 — Brand Palette */
+    --color-deep-black: #090909;
+    --color-crimson-red: #B5121B;
+    --color-electric-red: #E32636;
+    --color-off-white: #F5F5F5;
+    --color-charcoal: #242424;
+
+    /* Progressive-enhancement interpolation token for gradients */
+    --in-oklab: ;
+    --in-oklch: ;
+
+    /* Tier 2 — Semantic Surfaces & Text */
+    --bg-canvas: var(--color-deep-black);
+    --bg-surface: color-mix(in oklab, var(--color-deep-black) 62%, var(--color-charcoal));
+    --bg-surface-elevated: color-mix(in oklab, var(--color-deep-black) 38%, var(--color-charcoal));
+    --bg-surface-charcoal: var(--color-charcoal);
+
+    --text-primary: var(--color-off-white);
+    --text-secondary: color-mix(in oklab, var(--color-off-white) 76%, var(--color-deep-black));
+    --text-muted: color-mix(in oklab, var(--color-off-white) 58%, var(--color-deep-black));
+
+    --accent-primary: var(--color-crimson-red);
+    --accent-highlight: var(--color-electric-red);
+    --accent-hover: color-mix(in oklab, var(--color-crimson-red) 72%, var(--color-electric-red));
+
+    /* Tier 3 — Borders, Lighting & Elevation */
+    --border-subtle: color-mix(in oklab, var(--color-off-white) 10%, transparent);
+    --border-default: color-mix(in oklab, var(--color-off-white) 16%, transparent);
+    --border-strong: color-mix(in oklab, var(--color-off-white) 28%, transparent);
+    --border-accent: color-mix(in oklab, var(--color-crimson-red) 55%, transparent);
+    --border-accent-bright: color-mix(in oklab, var(--color-electric-red) 65%, transparent);
+
+    --shadow-card:
+      0 1px 0 0 color-mix(in oklab, var(--color-off-white) 6%, transparent) inset,
+      0 20px 44px -24px color-mix(in oklab, var(--color-deep-black) 92%, transparent);
+    --shadow-card-hover:
+      0 1px 0 0 color-mix(in oklab, var(--color-electric-red) 28%, transparent) inset,
+      0 24px 52px -22px color-mix(in oklab, var(--color-crimson-red) 24%, transparent);
+    --shadow-button-primary:
+      0 1px 0 0 color-mix(in oklab, var(--color-off-white) 22%, transparent) inset,
+      0 12px 28px -12px color-mix(in oklab, var(--color-crimson-red) 62%, transparent);
+
+    --glow-red-ambient: color-mix(in oklab, var(--color-crimson-red) 20%, transparent);
+    --glow-red-edge: color-mix(in oklab, var(--color-electric-red) 14%, transparent);
+
+    /* Tier 4 — Fluid Responsive Typography (max <= 2.5x min for WCAG zoom) */
+    --type-display: clamp(2.5rem, 1.3rem + 4.8vw, 5.75rem);
+    --type-hero: clamp(2rem, 1.1rem + 3.4vw, 4.25rem);
+    --type-section: clamp(1.625rem, 1.05rem + 2.2vw, 3.125rem);
+    --type-title: clamp(1.25rem, 1rem + 0.9vw, 1.75rem);
+    --type-lead: clamp(1.0625rem, 0.975rem + 0.35vw, 1.25rem);
+    --type-body: 1rem;
+    --type-sm: 0.875rem;
+    --type-xs: 0.75rem;
+
+    /* Tracking & Leading */
+    --tracking-display: -0.035em;
+    --tracking-heading: -0.025em;
+    --tracking-tight: -0.015em;
+    --tracking-label: 0.18em;
+    --tracking-eyebrow: 0.24em;
+
+    --leading-display: 0.98;
+    --leading-heading: 1.08;
+    --leading-title: 1.22;
+    --leading-body: 1.65;
+
+    /* Radii & Layout */
+    --radius-xs: 0.125rem;
+    --radius-sm: 0.25rem;
+    --radius-md: 0.375rem;
+    --radius-lg: 0.5rem;
+    --radius-pill: 9999px;
+
+    --space-section-y: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+    --space-container-x: clamp(1.25rem, 0.8rem + 2.2vw, 3.5rem);
+
+    /* Motion */
+    --duration-fast: 180ms;
+    --duration-base: 320ms;
+    --duration-slow: 520ms;
+
+    /* Browser UI theming */
+    --scrollbar-track: var(--color-charcoal);
+    --scrollbar-thumb: var(--color-electric-red);
+
+    color-scheme: dark;
+    accent-color: var(--accent-highlight);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  @supports (background: linear-gradient(in oklab, white, black)) {
+    :root {
+      --in-oklab: in oklab;
+      --in-oklch: in oklch;
+    }
+  }
+}
